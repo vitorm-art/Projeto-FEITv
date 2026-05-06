@@ -1,5 +1,100 @@
-1,Inception,Christopher Nolan,2010,Ficção Científica
-2,Interstellar,Christopher Nolan,2014,Ficção Científica
-3,Breaking Bad,Vince Gilligan,2008,Drama
-4,The Dark Knight,Christopher Nolan,2008,Ação
-5,Stranger Things,Duffer Brothers,2016,Terror
+1,The Dark Knight,Christopher Nolan,2008,Ação
+2,Inception,Christopher Nolan,2010,Ficção Científica
+3,Interstellar,Christopher Nolan,2014,Ficção Científica
+4,Pulp Fiction,Quentin Tarantino,1994,Crime
+5,The Godfather,Francis Ford Coppola,1972,Crime
+6,Fight Club,David Fincher,1999,Drama
+7,Forrest Gump,Robert Zemeckis,1994,Drama
+8,The Matrix,Lana Wachowski,1999,Ficção Científica
+9,Schindlers List,Steven Spielberg,1993,Drama
+10,Goodfellas,Martin Scorsese,1990,Crime
+11,The Silence of the Lambs,Jonathan Demme,1991,Terror
+12,Saving Private Ryan,Steven Spielberg,1998,Guerra
+13,The Shawshank Redemption,Frank Darabont,1994,Drama
+14,Gladiator,Ridley Scott,2000,Ação
+15,Avatar,James Cameron,2009,Ficção Científica
+16,Titanic,James Cameron,1997,Romance
+17,Jurassic Park,Steven Spielberg,1993,Aventura
+18,The Lion King,Roger Allers,1994,Animação
+19,Home Alone,Chris Columbus,1990,Comédia
+20,Back to the Future,Robert Zemeckis,1985,Ficção Científica
+21,Breaking Bad,Vince Gilligan,2008,Drama
+22,Game of Thrones,David Benioff,2011,Fantasia
+23,Stranger Things,Duffer Brothers,2016,Terror
+24,The Office,Greg Daniels,2005,Comédia
+25,Friends,David Crane,1994,Comédia
+26,The Crown,Peter Morgan,2016,Drama
+27,Black Mirror,Charlie Brooker,2011,Ficção Científica
+28,Narcos,Chris Brancato,2015,Crime
+29,Dark,Baran bo Odar,2017,Ficção Científica
+30,La Casa de Papel,Alex Pina,2017,Crime
+31,Squid Game,Hwang Dong-hyuk,2021,Thriller
+32,Chernobyl,Craig Mazin,2019,Drama
+33,Band of Brothers,Steven Spielberg,2001,Guerra
+34,The Witcher,Lauren Schmidt,2019,Fantasia
+35,Peaky Blinders,Steven Knight,2013,Crime
+36,Ozark,Bill Dubuque,2017,Crime
+37,Mindhunter,David Fincher,2017,Crime
+38,The Boys,Eric Kripke,2019,Ação
+39,Succession,Jesse Armstrong,2018,Drama
+40,Euphoria,Sam Levinson,2019,Drama
+41,Oppenheimer,Christopher Nolan,2023,Drama
+42,Everything Everywhere All at Once,Daniel Kwan,2022,Ficção Científica
+43,Top Gun Maverick,Joseph Kosinski,2022,Ação
+44,The Batman,Matt Reeves,2022,Ação
+45,Dune,Denis Villeneuve,2021,Ficção Científica
+46,Spider-Man No Way Home,Jon Watts,2021,Ação
+47,The Irishman,Martin Scorsese,2019,Crime
+48,Parasite,Bong Joon-ho,2019,Thriller
+49,1917,Sam Mendes,2019,Guerra
+50,Joker,Todd Phillips,2019,Drama
+51,Se7en,David Fincher,1995,Crime
+52,The Departed,Martin Scorsese,2006,Crime
+53,Whiplash,Damien Chazelle,2014,Drama
+54,La La Land,Damien Chazelle,2016,Romance
+55,The Grand Budapest Hotel,Wes Anderson,2014,Comédia
+56,Mad Max Fury Road,George Miller,2015,Ação
+57,Her,Spike Jonze,2013,Romance
+58,Gone Girl,David Fincher,2014,Thriller
+59,The Revenant,Alejandro Inarritu,2015,Aventura
+60,Birdman,Alejandro Inarritu,2014,Drama
+61,No Country for Old Men,Coen Brothers,2007,Thriller
+62,There Will Be Blood,Paul Thomas Anderson,2007,Drama
+63,The Social Network,David Fincher,2010,Drama
+64,Wolf of Wall Street,Martin Scorsese,2013,Crime
+65,Django Unchained,Quentin Tarantino,2012,Faroeste
+66,Inglourious Basterds,Quentin Tarantino,2009,Guerra
+67,Once Upon a Time in Hollywood,Quentin Tarantino,2019,Drama
+68,A Beautiful Mind,Ron Howard,2001,Drama
+69,Cast Away,Robert Zemeckis,2000,Aventura
+70,The Truman Show,Peter Weir,1998,Drama
+71,Westworld,Jonathan Nolan,2016,Ficção Científica
+72,True Detective,Nic Pizzolatto,2014,Crime
+73,The Mandalorian,Jon Favreau,2019,Ficção Científica
+74,Severance,Dan Erickson,2022,Ficção Científica
+75,Andor,Tony Gilroy,2022,Ficção Científica
+76,The Last of Us,Craig Mazin,2023,Drama
+77,House of the Dragon,Ryan Condal,2022,Fantasia
+78,Better Call Saul,Vince Gilligan,2015,Crime
+79,Fargo,Noah Hawley,2014,Crime
+80,Mr Robot,Sam Esmail,2015,Thriller
+81,Arcane,Christian Linke,2021,Animação
+82,Attack on Titan,Tetsuro Araki,2013,Animação
+83,Death Note,Tetsuro Araki,2006,Animação
+84,Fullmetal Alchemist Brotherhood,Yasuhiro Irie,2009,Animação
+85,Demon Slayer,Haruo Sotozaki,2019,Animação
+86,Your Name,Makoto Shinkai,2016,Animação
+87,Spirited Away,Hayao Miyazaki,2001,Animação
+88,Princess Mononoke,Hayao Miyazaki,1997,Animação
+89,Howls Moving Castle,Hayao Miyazaki,2004,Animação
+90,The Boy and the Heron,Hayao Miyazaki,2023,Animação
+91,Shutter Island,Martin Scorsese,2010,Thriller
+92,Memento,Christopher Nolan,2000,Thriller
+93,The Prestige,Christopher Nolan,2006,Thriller
+94,Catch Me If You Can,Steven Spielberg,2002,Crime
+95,American History X,Tony Kaye,1998,Drama
+96,V for Vendetta,James McTeigue,2005,Ação
+97,The Green Mile,Frank Darabont,1999,Drama
+98,Blade Runner 2049,Denis Villeneuve,2017,Ficção Científica
+99,Arrival,Denis Villeneuve,2016,Ficção Científica
+100,Prisoners,Denis Villeneuve,2013,Thriller

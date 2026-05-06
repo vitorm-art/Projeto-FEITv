@@ -86,7 +86,199 @@ def curtir_video(usuario):
        
 
 def gerenciar_playlists(usuario):
-    print("Em construção")
+    while True:
+        print("\n=== Playlists ===")
+        print("[1] Criar playlist")
+        print("[2] Editar nome da playlist")
+        print("[3] Excluir playlist")
+        print("[4] Adicionar/remover vídeo da playlist")
+        print("[5] Ver minhas playlists")
+        print("[0] Voltar")
+        
+        opcao = input("Escolha uma opção: ")
+        
+        if opcao == "1":
+            criar_playlist(usuario)
+        elif opcao == "2":
+            editar_playlist(usuario)
+        elif opcao == "3":
+            excluir_playlist(usuario)
+        elif opcao == "4":
+            adicionar_remover_video(usuario)
+        elif opcao == "5":
+            ver_playlists(usuario)
+        elif opcao == "0":
+            break
+        else:
+            print("Opção inválida.")
+
+            
+
+def criar_playlist(usuario):
+    nome = input("Digite o nome da playlist: ")
+    
+    arquivo = open("playlists.txt", "r")
+    playlists = []
+    for linha in arquivo:
+        if linha.strip() != "":
+            playlists.append(linha.strip())
+    arquivo.close()
+    
+    for playlist in playlists:
+        dados = playlist.split(",")
+        if dados[0] == usuario and dados[1] == nome:
+            print("Você já tem uma playlist com esse nome!")
+            return
+    
+    arquivo = open("playlists.txt", "a")
+    arquivo.write(usuario + "," + nome + "\n")
+    arquivo.close()
+    
+    print("Playlist '" + nome + "' criada com sucesso!")
+
+def editar_playlist(usuario):
+    playlists = ver_playlists(usuario)
+    
+    if len(playlists) == 0:
+        return
+    
+    escolha = input("Digite o número da playlist que quer editar: ")
+    
+    if int(escolha) < 0 or int(escolha) >= len(playlists):
+        print("Opção inválida.")
+        return
+    
+    novo_nome = input("Digite o novo nome: ")
+    
+    playlist_escolhida = playlists[int(escolha)]
+    
+    
+    arquivo = open("playlists.txt", "r")
+    linhas = []
+    for linha in arquivo:
+        if linha.strip() != "":
+            linhas.append(linha.strip())
+    arquivo.close()
+    
+ 
+    arquivo = open("playlists.txt", "w")
+    for linha in linhas:
+        dados = linha.split(",")
+        if dados[0] == usuario and dados[1] == playlist_escolhida[1]:
+            dados[1] = novo_nome 
+            arquivo.write(",".join(dados) + "\n")
+        else:
+            arquivo.write(linha + "\n")
+    arquivo.close()
+    
+    print("Playlist renomeada para '" + novo_nome + "' com sucesso!")
+
+def excluir_playlist(usuario):
+    playlists = ver_playlists(usuario)
+    
+    if len(playlists) == 0:
+        return
+    
+    escolha = input("Digite o número da playlist que quer excluir: ")
+    
+    if int(escolha) < 0 or int(escolha) >= len(playlists):
+        print("Opção inválida.")
+        return
+    
+    playlist_escolhida = playlists[int(escolha)]
+    
+    confirmacao = input("Tem certeza que quer excluir '" + playlist_escolhida[1] + "'? (s/n): ")
+    
+    if confirmacao != "s":
+        print("Operação cancelada.")
+        return
+    
+  
+    arquivo = open("playlists.txt", "r")
+    linhas = []
+    for linha in arquivo:
+        if linha.strip() != "":
+            linhas.append(linha.strip())
+    arquivo.close()
+    
+
+    arquivo = open("playlists.txt", "w")
+    for linha in linhas:
+        dados = linha.split(",")
+        if not (dados[0] == usuario and dados[1] == playlist_escolhida[1]):
+            arquivo.write(linha + "\n")
+    arquivo.close()
+    
+    print("Playlist '" + playlist_escolhida[1] + "' excluída com sucesso!")
+
+def adicionar_remover_video(usuario):
+    playlists = ver_playlists(usuario)
+    
+    if len(playlists) == 0:
+        return
+    
+    escolha = input("Digite o número da playlist: ")
+    
+    if int(escolha) < 0 or int(escolha) >= len(playlists):
+        print("Opção inválida.")
+        return
+    
+    playlist_escolhida = playlists[int(escolha)]
+    
+    buscar_video()  # mostra os vídeos disponíveis
+    
+    id_video = input("Digite o ID do vídeo: ")
+    
+    # verifica se o vídeo já está na playlist
+    if id_video in playlist_escolhida[2:]:
+        playlist_escolhida.remove(id_video)
+        print("Vídeo removido da playlist!")
+    else:
+        playlist_escolhida.append(id_video)
+        print("Vídeo adicionado na playlist!")
+    
+    # lê todas as playlists do arquivo
+    arquivo = open("playlists.txt", "r")
+    linhas = []
+    for linha in arquivo:
+        if linha.strip() != "":
+            linhas.append(linha.strip())
+    arquivo.close()
+    
+    # atualiza a playlist no arquivo
+    arquivo = open("playlists.txt", "w")
+    for linha in linhas:
+        dados = linha.split(",")
+        if dados[0] == usuario and dados[1] == playlist_escolhida[1]:
+            arquivo.write(",".join(playlist_escolhida) + "\n")
+        else:
+            arquivo.write(linha + "\n")
+    arquivo.close()
+
+def ver_playlists(usuario):
+    arquivo = open("playlists.txt", "r")
+    playlists = []
+    for linha in arquivo:
+        if linha.strip() != "":
+            dados = linha.strip().split(",")
+            if dados[0] == usuario:
+                playlists.append(dados)
+    arquivo.close()
+    
+    if len(playlists) == 0:
+        print("Você não tem nenhuma playlist.")
+    else:
+        print("\n=== Suas Playlists ===")
+        for i, playlist in enumerate(playlists):
+            print("[" + str(i) + "] " + playlist[1])
+            if len(playlist) > 2:
+                print("    Vídeos: " + ", ".join(playlist[2:]))
+            else:
+                print("    Sem vídeos.")
+    
+    return playlists
+
+
 
 def menu_usuario(usuario):
     while True:
@@ -121,9 +313,9 @@ def menu_principal():
 
         if opcao == "1":
             cadastrar_usuario()
-        elif opcao == "2":
+        elif opcao =="2":
             usuario = fazer_login()
-            if usuario:
+            if usuario: 
                 menu_usuario(usuario) 
             print("Até logo!")
             break

@@ -1,3 +1,6 @@
 vitor,bola
 vitor,bola
 vitor,feliz
+cesar,1234
+rinezao,rineviado
+vitao,123
