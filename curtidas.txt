@@ -1,3 +1,12 @@
 vitor,5
 vitor,23
 andré,8
+pedro,8
+lucas,8
+marcos,8
+marcos,23
+matheus,8
+felipe,8
+felipe,stranger things
+gui,8
+paulo,23

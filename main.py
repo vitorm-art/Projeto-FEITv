@@ -165,7 +165,7 @@ def criar_playlist(usuario):
     arquivo.write(usuario + "," + nome + "\n")
     arquivo.close()
     
-    print(f"{VERDE}Playlist '" + nome + "' criada com sucesso!{RESET}")
+    print(f"{VERDE}Playlist '{nome}' criada com sucesso!{RESET}")
 
 def editar_playlist(usuario):
     playlists = ver_playlists(usuario)
@@ -200,7 +200,7 @@ def editar_playlist(usuario):
             arquivo.write(linha + "\n")
     arquivo.close()
     
-    print(f"{VERDE}Playlist renomeada para '" + novo_nome + "' com sucesso!{RESET}")
+    print(f"{VERDE}Playlist renomeada para '{novo_nome}' com sucesso!{RESET}")
 
 def excluir_playlist(usuario):
     playlists = ver_playlists(usuario)
@@ -236,7 +236,7 @@ def excluir_playlist(usuario):
             arquivo.write(linha + "\n")
     arquivo.close()
     
-    print(f"{VERDE}Playlist '" + playlist_escolhida[1] + "' excluída com sucesso!{RESET}")
+    print(f"{VERDE}Playlist '{playlist_escolhida[1]}' excluída com sucesso!{RESET}")
 
 def adicionar_remover_video(usuario):
     playlists = ver_playlists(usuario)
