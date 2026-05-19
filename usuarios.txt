@@ -6,3 +6,7 @@ rinezao,rine
 vitao,123
 vitor,123
 vitor,123
+-,--
+andré,123
+teste,123
+TesteUsuario,teste@exemplo.com

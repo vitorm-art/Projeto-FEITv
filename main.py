@@ -1,4 +1,3 @@
-# Cores ANSI para terminal
 VERMELHO = '\033[31m'
 VERDE = '\033[32m'
 AMELO = '\033[33m'
@@ -23,14 +22,12 @@ def cadastrar_usuario():
     nome = input("Digite seu nome de usuário: ")
     senha = input("Digite sua senha: ")
     
-    # verifica se o usuário já existe
     usuarios = ler_usuarios()
     for usuario in usuarios:
         if usuario[0] == nome:
             print(f"{VERMELHO}Esse nome de usuário já está em uso!{RESET}")
             return
     
-    # se chegou aqui, pode cadastrar
     arquivo = open("usuarios.txt", "a", encoding="utf-8")
     arquivo.write(nome + "," + senha + "\n")
     arquivo.close()
@@ -41,7 +38,6 @@ def cadastrar_usuario():
 def fazer_login():
     nome = input("Digite seu nome de usuário: ")
     
-    # verifica se o usuário existe
     usuarios = ler_usuarios()
     usuario_existe = False
     for usuario in usuarios:
@@ -53,7 +49,6 @@ def fazer_login():
         print(f"{VERMELHO}Usuário não encontrado!{RESET}")
         return None
     
-    # se o usuário existe, fica pedindo a senha até acertar
     while True:
         senha = input("Digite sua senha: ")
         
@@ -122,7 +117,6 @@ def curtir_video(usuario):
     for c in curtidas:
         arquivo.write(c + "\n")
     arquivo.close()
-       
 
 def gerenciar_playlists(usuario):
     while True:
@@ -151,12 +145,10 @@ def gerenciar_playlists(usuario):
         else:
             print(f"{VERMELHO}Opção inválida.{RESET}")
 
-            
-
 def criar_playlist(usuario):
     nome = input("Digite o nome da playlist: ")
     
-    arquivo = open("playlists.txt", "r", encoding="utf-8")
+    arquivo = open("playlists.txt", "r", encoding="utf-8", errors="ignore")
     playlists = []
     for linha in arquivo:
         if linha.strip() != "":
@@ -191,15 +183,13 @@ def editar_playlist(usuario):
     
     playlist_escolhida = playlists[int(escolha)]
     
-    
-    arquivo = open("playlists.txt", "r",encoding="utf-8")
+    arquivo = open("playlists.txt", "r",encoding="utf-8", errors="ignore")
     linhas = []
     for linha in arquivo:
         if linha.strip() != "":
             linhas.append(linha.strip())
     arquivo.close()
     
- 
     arquivo = open("playlists.txt", "w",encoding="utf-8")
     for linha in linhas:
         dados = linha.split(",")
@@ -232,15 +222,13 @@ def excluir_playlist(usuario):
         print(f"{AMARELO}Operação cancelada.{RESET}")
         return
     
-  
-    arquivo = open("playlists.txt", "r",encoding="utf-8")
+    arquivo = open("playlists.txt", "r",encoding="utf-8", errors="ignore")
     linhas = []
     for linha in arquivo:
         if linha.strip() != "":
             linhas.append(linha.strip())
     arquivo.close()
     
-
     arquivo = open("playlists.txt", "w")
     for linha in linhas:
         dados = linha.split(",")
@@ -264,11 +252,10 @@ def adicionar_remover_video(usuario):
     
     playlist_escolhida = playlists[int(escolha)]
     
-    buscar_video()  # mostra os vídeos disponíveis
+    buscar_video()
     
     id_video = input("Digite o ID do vídeo: ")
     
-    # verifica se o vídeo já está na playlist
     if id_video in playlist_escolhida[2:]:
         playlist_escolhida.remove(id_video)
         print(f"{AMARELO}Vídeo removido da playlist!{RESET}")
@@ -276,15 +263,13 @@ def adicionar_remover_video(usuario):
         playlist_escolhida.append(id_video)
         print(f"{VERDE}Vídeo adicionado na playlist!{RESET}")
     
-    # lê todas as playlists do arquivo
-    arquivo = open("playlists.txt", "r",encoding="utf-8")
+    arquivo = open("playlists.txt", "r",encoding="utf-8", errors="ignore")
     linhas = []
     for linha in arquivo:
         if linha.strip() != "":
             linhas.append(linha.strip())
     arquivo.close()
     
-    # atualiza a playlist no arquivo
     arquivo = open("playlists.txt", "w",encoding="utf-8")
     for linha in linhas:
         dados = linha.split(",")
@@ -295,7 +280,7 @@ def adicionar_remover_video(usuario):
     arquivo.close()
 
 def ver_playlists(usuario):
-    arquivo = open("playlists.txt", "r",encoding="utf-8")
+    arquivo = open("playlists.txt", "r", encoding="utf-8", errors="ignore")
     playlists = []
     for linha in arquivo:
         if linha.strip() != "":
@@ -378,10 +363,11 @@ def menu_principal():
 
         if opcao == "1":
             cadastrar_usuario()
-        elif opcao =="2":
+        elif opcao == "2":
             usuario = fazer_login()
             if usuario: 
-                menu_usuario(usuario) 
+                menu_usuario(usuario)
+        elif opcao == "0":
             print(f"{CIANO}Até logo!{RESET}")
             break
         else:
@@ -395,6 +381,5 @@ def criar_arquivos():
         arquivo = open(nome_arquivo, "a",encoding="utf-8")
         arquivo.close()
 
-criar_arquivos()        
-menu_principal() 
-        
+criar_arquivos()
+menu_principal()
