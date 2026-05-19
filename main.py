@@ -7,6 +7,7 @@ CIANO = '\033[36m'
 PRETO = '\033[30m'
 RESET = '\033[0m'
 FUNDO_CIANO = '\033[46m'
+AMARELO = '\033[1;33m'
 
 def ler_usuarios():
     usuarios = []
